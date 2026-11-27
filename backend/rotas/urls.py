@@ -1,5 +1,5 @@
 from django.urls import path
-from .views import CalcularRotaView, BuscarDestinoView
+from .views import CalcularRotaView, BuscarDestinoView, SugestoesDestinoView
 
 urlpatterns = [
     path(
@@ -12,4 +12,10 @@ urlpatterns = [
         BuscarDestinoView.as_view(),
         name="buscar-destino"
     ),
+
+    path(
+    "sugestoes-destino/",
+    SugestoesDestinoView.as_view(),
+    name="sugestoes-destino"
+),
 ]

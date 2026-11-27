@@ -578,3 +578,72 @@ class BuscarDestinoView(APIView):
             "latitude": lugar["location"]["latitude"],
             "longitude": lugar["location"]["longitude"]
         })
+    
+class SugestoesDestinoView(APIView):
+    def post(self, request):
+        consulta = request.data.get("consulta", "").strip()
+
+        if len(consulta) < 3:
+            return Response({"sugestoes": []})
+
+        api_key = os.environ.get("GOOGLE_PLACES_API_KEY")
+
+        if not api_key:
+            return Response(
+                {"erro": "Chave do Google Places não configurada no servidor."},
+                status=status.HTTP_503_SERVICE_UNAVAILABLE
+            )
+
+        url = "https://places.googleapis.com/v1/places:searchText"
+
+        dados = {
+            "textQuery": f"{consulta}, Belém, Pará, Brasil",
+            "languageCode": "pt-BR",
+            "regionCode": "BR",
+            "maxResultCount": 5
+        }
+
+        requisicao = urllib.request.Request(
+            url,
+            data=json.dumps(dados).encode("utf-8"),
+            headers={
+                "Content-Type": "application/json",
+                "X-Goog-Api-Key": api_key,
+                "X-Goog-FieldMask": (
+                    "places.displayName,"
+                    "places.formattedAddress,"
+                    "places.location"
+                )
+            },
+            method="POST"
+        )
+
+        try:
+            with urllib.request.urlopen(requisicao, timeout=15) as resposta:
+                resultado = json.loads(resposta.read().decode("utf-8"))
+
+        except urllib.error.HTTPError:
+            return Response(
+                {"erro": "Erro ao consultar Google Places."},
+                status=status.HTTP_502_BAD_GATEWAY
+            )
+
+        except Exception:
+            return Response(
+                {"erro": "Não foi possível consultar os destinos."},
+                status=status.HTTP_502_BAD_GATEWAY
+            )
+
+        lugares = resultado.get("places", [])
+
+        sugestoes = [
+            {
+                "nome": lugar["displayName"]["text"],
+                "endereco": lugar["formattedAddress"],
+                "latitude": lugar["location"]["latitude"],
+                "longitude": lugar["location"]["longitude"]
+            }
+            for lugar in lugares
+        ]
+
+        return Response({"sugestoes": sugestoes})
