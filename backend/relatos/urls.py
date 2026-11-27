@@ -8,6 +8,11 @@ urlpatterns = [
         name='lista-cria-relatos'
     ),
     path(
+        'mapa/',
+        views.ListaRelatosMapaView.as_view(),
+        name='lista-relatos-mapa'
+    ),
+    path(
         '<int:pk>/',
         views.ExcluirRelatoView.as_view(),
         name='excluir-relato'
