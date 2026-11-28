@@ -527,3 +527,52 @@ O Rota Verde é um projeto acadêmico desenvolvido com foco em mobilidade urbana
 ---
 
 **Rota Verde — Caminhos melhores para uma cidade melhor.** 🌱
+
+---
+
+## 📲 Aplicativo Android
+
+O Rota Verde possui um aplicativo mobile desenvolvido em Flutter e Dart.
+
+### Identificação
+
+| Propriedade | Valor |
+|---|---|
+| Nome | Rota Verde |
+| Application ID | `br.com.rotaverde.app` |
+| Versão inicial | `1.0.0+1` |
+| Framework | Flutter |
+| Plataforma | Android |
+
+### Gerar APK
+
+Entre na pasta `frontend`:
+
+```bash
+cd frontend
+```
+
+Instale as dependências e gere a versão Release:
+
+```bash
+flutter pub get
+flutter build apk --release
+```
+
+O APK será gerado em:
+
+```text
+build/app/outputs/flutter-apk/app-release.apk
+```
+
+### Assinatura de distribuição
+
+O aplicativo utiliza um certificado próprio de assinatura Android.
+
+A chave privada e as credenciais são armazenadas localmente e não fazem parte do repositório.
+
+Para preservar a identidade de assinatura nas atualizações, é necessário utilizar o certificado original.
+
+Nunca publique arquivos `.jks`, `key.properties` ou senhas no GitHub.
+
+---

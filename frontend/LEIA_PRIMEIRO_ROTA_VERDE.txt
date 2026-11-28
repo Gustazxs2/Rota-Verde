@@ -1,0 +1,63 @@
+ROTA VERDE — GUIA DE DESENVOLVIMENTO
+
+Este diretório contém o aplicativo mobile oficial do projeto Rota Verde,
+desenvolvido utilizando Flutter e Dart.
+
+IDENTIFICAÇÃO
+- Nome: Rota Verde
+- Pacote Flutter: rota_verde
+- Application ID: br.com.rotaverde.app
+- Versão inicial: 1.0.0+1
+
+PRIMEIRA EXECUÇÃO
+
+1. Instale o Flutter SDK e o Android SDK.
+2. Abra um terminal nesta pasta.
+3. Execute: flutter doctor
+4. Execute: flutter pub get
+5. Execute: flutter run
+
+TESTES
+
+Análise estática:
+flutter analyze
+
+Testes automatizados:
+flutter test
+
+GERAR APK
+
+flutter build apk --release
+
+O APK será gerado em:
+build/app/outputs/flutter-apk/app-release.apk
+
+BACKEND
+
+A comunicação com a API está centralizada principalmente em:
+lib/services/api_service.dart
+
+API de produção:
+https://rota-verde-9gk6.onrender.com
+
+ASSINATURA ANDROID
+
+A assinatura de distribuição utiliza uma chave privada armazenada
+fora do repositório.
+
+O arquivo android/key.properties contém as configurações locais
+de acesso ao certificado.
+
+Nunca compartilhe:
+- Arquivos .jks
+- Senhas do certificado
+- Tokens de autenticação
+- Credenciais de produção
+
+IMPORTANTE
+
+Não crie uma nova chave de assinatura para atualizar uma versão
+já distribuída do aplicativo. Preserve a chave original.
+
+Para informações completas sobre arquitetura, funcionalidades,
+backend e banco de dados, consulte o README.md principal.

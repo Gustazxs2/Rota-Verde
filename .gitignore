@@ -37,3 +37,58 @@ Thumbs.db
 
 # Extrato geográfico grande (não enviar diretamente ao GitHub)
 /backend/norte-latest.osm.pbf
+
+
+# ========================================
+# FRONTEND - FLUTTER / DART
+# ========================================
+
+# Dependências e arquivos gerados
+frontend/.dart_tool/
+frontend/.flutter-plugins
+frontend/.flutter-plugins-dependencies
+frontend/build/
+frontend/coverage/
+frontend/.pub-cache/
+
+# Configurações locais
+frontend/.idea/
+frontend/.vscode/
+
+# Arquivos de ambiente e credenciais
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+
+# Assinaturas Android
+frontend/android/key.properties
+frontend/android/app/*.jks
+frontend/android/app/*.keystore
+
+# Configurações locais do Android
+frontend/android/local.properties
+
+# Logs
+frontend/*.log
+
+
+# Cache local do Gradle
+frontend/android/.gradle/
+frontend/android/.kotlin/
+
+# Arquivos de projeto da IDE
+*.iml
+
+# ========================================
+# SEGURANÇA E DISTRIBUIÇÃO ANDROID
+# ========================================
+
+# Chaves e certificados de assinatura
+*.jks
+*.keystore
+key.properties
+
+# APKs e pacotes gerados
+/apks/
+*.apk
+*.aab
